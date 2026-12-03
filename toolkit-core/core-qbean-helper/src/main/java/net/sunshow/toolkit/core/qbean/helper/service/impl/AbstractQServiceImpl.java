@@ -131,7 +131,7 @@ public abstract class AbstractQServiceImpl<Q extends BaseQBean> {
 
     protected <T> Specification<T> convertSpecification(QRequest request) {
         if (request == null) {
-            return null;
+            return Specification.unrestricted();
         }
         return (root, query, cb) -> {
             // 处理 select

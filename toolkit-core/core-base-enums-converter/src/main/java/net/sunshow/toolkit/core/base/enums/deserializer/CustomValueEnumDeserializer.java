@@ -1,14 +1,14 @@
 package net.sunshow.toolkit.core.base.enums.deserializer;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonToken;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.util.ReflectionUtils;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.core.JsonToken;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.ValueDeserializer;
 
-import java.io.IOException;
 import java.lang.reflect.Method;
 import java.lang.reflect.ParameterizedType;
 
@@ -17,7 +17,7 @@ import java.lang.reflect.ParameterizedType;
  *
  * @author sunshow
  */
-public abstract class CustomValueEnumDeserializer<T> extends JsonDeserializer<T> {
+public abstract class CustomValueEnumDeserializer<T> extends ValueDeserializer<T> {
     protected final transient Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @SuppressWarnings("unchecked")
@@ -29,8 +29,8 @@ public abstract class CustomValueEnumDeserializer<T> extends JsonDeserializer<T>
 
     @SuppressWarnings("unchecked")
     @Override
-    public T deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
-        JsonToken currentToken = p.getCurrentToken();
+    public T deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
+        JsonToken currentToken = p.currentToken();
         Integer value = null;
         if (currentToken == JsonToken.VALUE_NUMBER_INT) {
             value = p.getIntValue();

@@ -12,13 +12,13 @@ import net.sunshow.toolkit.core.qbean.helper.bean.jpa.QPageRequest;
 import net.sunshow.toolkit.core.qbean.helper.repository.BaseExtRepository;
 import net.sunshow.toolkit.core.qbean.helper.repository.support.NullAwareSortOrders;
 import nxcloud.foundation.core.data.jpa.repository.support.AdvancedJpaRepository;
+import org.jspecify.annotations.Nullable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.support.JpaEntityInformation;
-import org.springframework.lang.Nullable;
 
 import java.io.Serializable;
 import java.util.List;
@@ -78,7 +78,8 @@ public class BaseExtRepositoryImpl<T, ID extends Serializable> extends AdvancedJ
         if (!NullAwareSortOrders.requiresNullAwareOrdering(sort)) {
             return super.getQuery(spec, domainClass, sort);
         }
-        Specification<S> withOrders = Specification.where(spec)
+        Specification<S> baseSpec = (spec != null) ? spec : Specification.unrestricted();
+        Specification<S> withOrders = baseSpec
                 .and(NullAwareSortOrders.asOrderSpecification(sort));
         return super.getQuery(withOrders, domainClass, Sort.unsorted());
     }

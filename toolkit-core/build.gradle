@@ -13,7 +13,7 @@ allprojects {
 //    version = "2.7.2-SNAPSHOT"
 
     // 发布 release
-    version = "2.8.0"
+    version = "3.0.0"
 
     repositories {
         mavenLocal()
@@ -32,8 +32,10 @@ allprojects {
     apply plugin: 'signing'
     apply plugin: 'maven-publish'
 
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
 
     kotlin {
         jvmToolchain(17)
@@ -49,6 +51,7 @@ allprojects {
     tasks.withType(Test) {
         systemProperty "file.encoding", "UTF-8"
         useJUnitPlatform()
+        failOnNoDiscoveredTests = false
     }
 
     dependencies {
@@ -58,7 +61,7 @@ allprojects {
         testImplementation("org.jetbrains.kotlin:kotlin-test")
         testImplementation("org.junit.jupiter:junit-jupiter-api")
         testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
-        testRuntimeOnly("org.junit.vintage:junit-vintage-engine")
+        testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     }
 
     publishing {
@@ -129,6 +132,7 @@ allprojects {
     }
 
     signing {
+        required { gradle.taskGraph.allTasks.any { it.name.endsWith("PublicationToMavenRepository") } }
         sign publishing.publications.mavenJava
     }
 
