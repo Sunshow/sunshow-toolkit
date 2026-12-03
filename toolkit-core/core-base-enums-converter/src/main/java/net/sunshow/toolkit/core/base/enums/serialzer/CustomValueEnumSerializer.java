@@ -1,25 +1,24 @@
 package net.sunshow.toolkit.core.base.enums.serialzer;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
 import org.apache.commons.beanutils.BeanUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.io.IOException;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueSerializer;
 
 /**
  * 自定义enum使用value序列化
  *
  * @author sunshow
  */
-public class CustomValueEnumSerializer<T> extends JsonSerializer<T> {
+public class CustomValueEnumSerializer<T> extends ValueSerializer<T> {
 
     protected final transient Logger logger = LoggerFactory.getLogger(this.getClass());
 
     @Override
-    public void serialize(T value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+    public void serialize(T value, JsonGenerator gen, SerializationContext ctxt) throws JacksonException {
         try {
             gen.writeNumber(Integer.parseInt(BeanUtils.getProperty(value, "value")));
         } catch (Exception e) {

@@ -67,5 +67,6 @@ publishing {
 }
 
 signing {
+    required { gradle.taskGraph.allTasks.any { it.name.endsWith("PublicationToMavenRepository") } }
     sign publishing.publications.mavenPlatform
 }

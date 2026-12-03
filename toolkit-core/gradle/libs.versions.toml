@@ -1,11 +1,11 @@
 [versions]
-org-jetbrains-kotlin = "2.0.21"
-ksp = "2.0.21-1.0.25"
-org-springframework-boot = { prefer = "3.3.13" }
-io-freefair-lombok = "8.6"
+org-jetbrains-kotlin = "2.3.20"
+ksp = "2.3.6"
+org-springframework-boot = { prefer = "4.2.0" }
+io-freefair-lombok = "9.2.0"
 kotlin-logging-jvm = "7.0.13"
-nxcloud-foundation-core = "0.8.7"
-commons-beanutils = "1.9.4"
+nxcloud-foundation-core = "1.0.0"
+commons-beanutils = "1.11.0"
 com-squareup-javapoet = "1.13.0"
 com-squareup-kotlinpoet = "2.2.0"
 
